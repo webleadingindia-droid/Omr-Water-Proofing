@@ -1,0 +1,21 @@
+export type Service = { slug: string; title: string; short: string; size: 'lg' | 'md' | 'sm'; imageKey: string };
+export const services: Service[] = [
+  { slug: 'terrace-roof-waterproofing', title: 'Terrace & Roof', short: 'Full-roof systems that stop seepage through monsoon.', size: 'lg', imageKey: 'terrace' },
+  { slug: 'roof-leakage-repair', title: 'Roof Leakage Repair', short: 'Find the source, seal it, test it.', size: 'md', imageKey: 'terrace' },
+  { slug: 'basement-waterproofing', title: 'Basement', short: 'Positive and negative side protection.', size: 'md', imageKey: 'basement' },
+  { slug: 'bathroom-toilet-waterproofing', title: 'Bathroom & Toilet', short: 'Stop ceiling stains in the flat below.', size: 'sm', imageKey: 'bathroom' },
+  { slug: 'kitchen-waterproofing', title: 'Kitchen', short: 'Sink and wet-area leak protection.', size: 'sm', imageKey: 'bathroom' },
+  { slug: 'water-tank-waterproofing', title: 'Water Tank', short: 'Overhead and underground, potable-safe.', size: 'md', imageKey: 'tank' },
+  { slug: 'wall-damp-proofing', title: 'Wall Damp-Proofing', short: 'Cure rising and lateral dampness.', size: 'sm', imageKey: 'wall' },
+  { slug: 'swimming-pool-waterproofing', title: 'Swimming Pool', short: 'Crystalline and membrane systems.', size: 'sm', imageKey: 'pool' },
+  { slug: 'industrial-warehouse-shed-waterproofing', title: 'Industrial / Warehouse / Shed', short: 'RCC, metal, cement-sheet and fibre roofs.', size: 'md', imageKey: 'industrial' },
+  { slug: 'new-construction-waterproofing', title: 'New Construction', short: 'Built-in protection from day one.', size: 'sm', imageKey: 'newbuild' },
+  { slug: 'injection-grouting', title: 'Injection Grouting', short: 'PU and epoxy grout for active leaks and cracks.', size: 'sm', imageKey: 'injection' },
+  { slug: 'app-bituminous-membrane', title: 'APP & Bituminous Membrane', short: 'Torch-on sheets for long life.', size: 'sm', imageKey: 'membrane' },
+  { slug: 'pu-coating', title: 'PU Coating', short: 'Flexible, UV-stable liquid membrane.', size: 'sm', imageKey: 'membrane' },
+  { slug: 'epoxy-flooring-crack-repair', title: 'Epoxy Flooring & Crack Repair', short: 'Seamless floors, sealed cracks.', size: 'sm', imageKey: 'epoxy' },
+  { slug: 'expansion-joint-sealing', title: 'Expansion Joint Sealing', short: 'Movement-ready sealants.', size: 'sm', imageKey: 'wall' },
+  { slug: 'roof-heat-proofing-cool-roof', title: 'Roof Heat-Proofing / Cool Roof', short: 'Reflective coatings that cool top floors.', size: 'md', imageKey: 'terrace' },
+  { slug: 'lift-pit-sump-waterproofing', title: 'Lift Pit & Sump', short: 'Below-grade, high-pressure sealing.', size: 'sm', imageKey: 'basement' },
+  { slug: 'garden-podium-waterproofing', title: 'Garden / Podium', short: 'Root-resistant, load-bearing systems.', size: 'sm', imageKey: 'garden' },
+];

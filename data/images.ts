@@ -1,0 +1,53 @@
+/** Single image map. Fill `src` (e.g. "/images/terrace.jpg") to replace the designed fallback. ratio = recommended aspect. */
+export type Img = { src: string; alt: string; ratio: string };
+const i = (alt: string, ratio = '16/10'): Img => ({ src: '', alt, ratio });
+export const images: Record<string, Img> = {
+  hero: i('Waterproofing team treating a terrace', '4/3'), terrace: i('Terrace waterproofing in Delhi NCR'),
+  basement: i('Basement waterproofing treatment'), bathroom: i('Bathroom waterproofing'), tank: i('Water tank waterproofing'),
+  pool: i('Swimming pool waterproofing'), wall: i('Wall damp-proofing'), industrial: i('Industrial shed roof waterproofing'),
+  epoxy: i('Epoxy flooring'), injection: i('Injection grouting on a leaking joint'), membrane: i('APP membrane being torched on roof'),
+  team: i('OMR Water Proofing team', '3/2'), 'before-1': i('Leaking roof before treatment'), 'after-1': i('Same roof after waterproofing'),
+  ...Object.fromEntries(Array.from({ length: 12 }, (_, n) => [`gallery-${n + 1}`, i(`Completed waterproofing project ${n + 1}`, '1/1')])),
+};
+for (const c of ['delhi', 'noida', 'greater-noida', 'gurgaon', 'ghaziabad', 'faridabad', 'meerut', 'hapur']) images[`city-${c}`] = { src: '', alt: `Waterproofing services in ${c.replace('-', ' ')}`, ratio: '21/9' };
+for (const b of ['blog-1', 'blog-2', 'blog-3']) images[b] = { src: '', alt: 'Blog cover', ratio: '16/9' };
+images['about-hero'] = { src: '', alt: 'OMR Water Proofing at work', ratio: '4/3' };
+images['cta-band'] = { src: '', alt: 'Waterproofed roof', ratio: '21/9' };
+
+/** Phase 5: client photos wired in. setImg keeps alt text, sets src + real aspect ratio. */
+function setImg(k: string, src: string, ratio: string) { images[k] = { ...(images[k] ?? { alt: k.replace('-', ' '), ratio }), src, ratio }; }
+images.garden = { src: '', alt: 'Landscaped garden and podium', ratio: '16/10' };
+images.newbuild = { src: '', alt: 'Residential development under construction', ratio: '16/10' };
+setImg('hero', '/images/hero.jpg', '817/376');
+setImg('team', '/images/team.jpg', '570/321');
+setImg('terrace', '/images/terrace.jpg', '1080/814');
+setImg('membrane', '/images/membrane.jpg', '612/433');
+setImg('wall', '/images/wall.jpg', '570/321');
+setImg('basement', '/images/basement.jpg', '320/220');
+setImg('bathroom', '/images/bathroom.jpg', '1024/1536');
+setImg('tank', '/images/tank.jpg', '1600/1104');
+setImg('pool', '/images/pool.jpg', '950/480');
+setImg('industrial', '/images/industrial.jpg', '1280/685');
+setImg('epoxy', '/images/epoxy.jpg', '1280/720');
+setImg('injection', '/images/injection.jpg', '739/415');
+setImg('before-1', '/images/before-1.jpg', '960/720');
+setImg('after-1', '/images/after-1.jpg', '1080/548');
+setImg('gallery-1', '/images/gallery-1.jpg', '960/720');
+setImg('gallery-2', '/images/gallery-2.jpg', '600/369');
+setImg('gallery-3', '/images/gallery-3.jpg', '1080/499');
+setImg('gallery-4', '/images/gallery-4.jpg', '320/220');
+setImg('gallery-5', '/images/gallery-5.jpg', '1280/576');
+setImg('gallery-6', '/images/gallery-6.jpg', '1280/960');
+setImg('gallery-7', '/images/gallery-7.jpg', '400/400');
+setImg('gallery-8', '/images/gallery-8.jpg', '1080/1075');
+setImg('gallery-9', '/images/gallery-9.jpg', '1496/1496');
+setImg('gallery-10', '/images/gallery-10.jpg', '600/400');
+setImg('gallery-11', '/images/gallery-11.jpg', '1080/819');
+setImg('gallery-12', '/images/gallery-12.jpg', '1600/1200');
+setImg('blog-1', '/images/blog-1.jpg', '960/720');
+setImg('blog-2', '/images/blog-2.jpg', '1024/1536');
+setImg('blog-3', '/images/blog-3.jpg', '600/369');
+setImg('about-hero', '/images/about-hero.jpg', '570/321');
+setImg('cta-band', '/images/cta-band.jpg', '1080/548');
+setImg('garden', '/images/garden.jpg', '678/452');
+setImg('newbuild', '/images/newbuild.jpg', '739/415');
