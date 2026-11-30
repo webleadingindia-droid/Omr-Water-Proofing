@@ -1,3 +1,4 @@
+"use client"
 import type { Metadata } from 'next';
 import { ShieldCheck, ClipboardCheck, MessageSquareText, Droplets, Award } from 'lucide-react';
 import { company } from '@/data/company';
