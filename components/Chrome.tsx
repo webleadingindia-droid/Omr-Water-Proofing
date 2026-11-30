@@ -31,7 +31,7 @@ export function Logo({ light }: { light?: boolean }) {
       aria-label="OMR Water Proofing"
     >
       <img
-        src="https://plain-apac-prod-public.komododecks.com/202611/30/AHyxFSYkETYtFELc2e4i/image.png" // 👈 apna logo URL yahan daale
+        src="https://plain-apac-prod-public.komododecks.com/202611/30/AHyxFSYkETYtFELc2e4i/image.png"
         alt="OMR Water Proofing"
         width={146}
         height={34}
@@ -56,7 +56,12 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Body scroll lock jab menu open ho
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
@@ -65,13 +70,13 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-white/10 bg-navy/90 shadow-lg shadow-black/20 backdrop-blur-xl'
+        scrolled || open
+          ? 'border-b border-white/10 bg-navy/95 shadow-lg shadow-black/20 backdrop-blur-xl'
           : 'bg-transparent'
       }`}
     >
-      <div className="wrap flex h-[72px] items-center justify-between">
-        <Link href="/" aria-label="OMR Water Proofing home">
+      <div className="wrap flex h-[72px] items-center justify-between relative z-50">
+        <Link href="/" aria-label="OMR Water Proofing home" onClick={() => setOpen(false)}>
           <Logo light />
         </Link>
 
@@ -80,12 +85,8 @@ export function Navbar() {
           className="hidden items-center gap-1 text-[15px] font-medium text-white lg:flex"
           aria-label="Main"
         >
-          {/* Services Dropdown - Disabled */}
           <div className="group relative">
-            <Link
-              href="/"
-              className="relative block px-4 py-6 hover:text-aqua transition-colors"
-            >
+            <Link href="/" className="relative block px-4 py-6 hover:text-aqua transition-colors">
               Services
             </Link>
             <div className="invisible absolute left-1/2 top-full w-[720px] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-navy/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -104,18 +105,12 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Other Links - Disabled */}
           {links.map(([l, h]) => (
-            <Link
-              key={h}
-              href="/"
-              className="relative px-4 py-6 hover:text-aqua transition-colors"
-            >
+            <Link key={h} href="/" className="relative px-4 py-6 hover:text-aqua transition-colors">
               {l}
             </Link>
           ))}
 
-          {/* Primary CTA - Disabled */}
           <Link
             href="/"
             className="ml-3 rounded-xl bg-amber px-5 py-2.5 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 active:scale-95"
@@ -144,7 +139,10 @@ export function Navbar() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mesh fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto overscroll-contain px-5 pb-28 pt-4 text-white lg:hidden"
+            // 👇 YAHAN FIX KIYA HAI: 
+            // fixed ki jagah absolute, height fix ki (100dvh - 72px), 
+            // aur bottom-0 diya taaki content scroll ho sake
+            className="mesh absolute inset-x-0 top-[72px] z-40 h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain px-5 pb-32 pt-4 text-white lg:hidden"
           >
             <ul className="divide-y divide-white/10 text-xl font-head font-semibold">
               <li>
@@ -165,7 +163,7 @@ export function Navbar() {
                       className="overflow-hidden"
                     >
                       <li>
-                        <Link href="/" className="block py-2 text-base font-medium text-aqua">
+                        <Link href="/" className="block py-2 text-base font-medium text-aqua" onClick={() => setOpen(false)}>
                           All services →
                         </Link>
                       </li>
@@ -173,6 +171,7 @@ export function Navbar() {
                         <li key={s.slug}>
                           <Link
                             href="/"
+                            onClick={() => setOpen(false)}
                             className="flex items-center gap-2 py-2.5 text-base font-normal text-white/80"
                           >
                             <Droplets size={14} className="text-aqua/70" />
@@ -186,7 +185,7 @@ export function Navbar() {
               </li>
               {links.map(([l, h]) => (
                 <li key={h}>
-                  <Link href="/" className="flex items-center justify-between py-4">
+                  <Link href="/" className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
                     {l}
                     <ArrowRight size={18} className="text-white/40" />
                   </Link>
@@ -194,19 +193,22 @@ export function Navbar() {
               ))}
             </ul>
 
-            <Link
-              href="/"
-              className="mt-6 flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
-            >
-              <FileText size={18} /> Get Free Quote
-            </Link>
-            <a
-              href={tel(company.phones[0])}
-              className="mt-3 flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
-            >
-              <Phone size={18} />
-              {company.phones[0]}
-            </a>
+            <div className="mt-8 mb-10 space-y-3">
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
+              >
+                <FileText size={18} /> Get Free Quote
+              </Link>
+              <a
+                href={tel(company.phones[0])}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
+              >
+                <Phone size={18} />
+                {company.phones[0]}
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
