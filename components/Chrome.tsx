@@ -9,7 +9,11 @@ import {
 } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
-import { tel } from '@/lib/links';
+
+// wa / tel yahin define + export hain, taaki 'Home copy.tsx' jaisi purani files bhi `import { wa } from './Chrome'` se chal sakein
+export const wa = (t = 'Hello OMR Water Proofing, I need a free inspection.') =>
+  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(t)}`;
+export const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
 
 
 
