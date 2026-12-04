@@ -27,7 +27,7 @@ export function Logo({ light }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" aria-label="OMR Water Proofing">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={company.logo} alt="OMR Water Proofing" width={146} height={34} className="h-[34px] w-auto object-contain" />
+      <img src={company.logo} alt="OMR Water Proofing" width={146} height={50} className="h-[50px] w-auto object-contain" />
     </span>
   );
 }
