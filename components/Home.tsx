@@ -7,7 +7,7 @@ import Visual from './Visual';
 import Lightbox from './Lightbox';
 import ServiceBento from './ServiceBento';
 import { Accordion, Button, Reveal, SectionHeading, Waves } from './ui';
-import { wa } from '@/lib/links';
+import { wa, call } from '@/lib/links';
 import { company } from '@/data/company';
 import { faqs } from '@/data/faqs';
 import { testimonials } from '@/data/testimonials';
@@ -25,7 +25,7 @@ export function Hero() {
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass mb-6 inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium"><ShieldCheck size={16} className="text-leaf" />Startup India recognised (DPIIT)</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.05 }} className="display">Stop <span className="grad-text">Leaks.</span><br />Protect Your <span className="grad-text">Property.</span></motion.h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="lead mt-6 max-w-xl text-white/75">Professional waterproofing for residential, commercial and industrial properties: terraces, basements, bathrooms, tanks and roofs across Delhi NCR. <span className="text-white">{company.tagline}</span></motion.p>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="mt-8 flex flex-col gap-3 sm:flex-row"><Button href="/quote/">Get Free Inspection <ArrowRight size={18} /></Button><Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button></motion.div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25 }} className="mt-8 flex flex-col gap-3 sm:flex-row"><Button href={call}>Call for Free Inspection <ArrowRight size={18} /></Button><Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button></motion.div>
         <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6 text-sm"><div><dt className="font-head text-2xl font-bold">18</dt><dd className="text-white/60">Services</dd></div><div><dt className="font-head text-2xl font-bold">8</dt><dd className="text-white/60">Cities</dd></div><div><dt className="font-head text-2xl font-bold">Free</dt><dd className="text-white/60">Inspection</dd></div></dl>
       </div>
       {/* Desktop: layered image composition */}
@@ -201,7 +201,7 @@ export function CtaMap() {
   const tel = `tel:${company.phones[0].replace(/\s/g, '')}`;
   return (<section className="mesh grain relative overflow-hidden py-16 text-white sm:py-20 lg:py-28"><div aria-hidden className="sheen absolute -right-24 top-0 h-96 w-96 rounded-full bg-aqua/15 blur-3xl" />
     <div className="wrap relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14"><div className="lg:col-span-6"><p className="eyebrow eyebrow-dark">Free inspection</p><h2 className="h2">Ready to Make Your Property <span className="grad-text">Leak-Free?</span></h2><p className="lead mt-5 max-w-xl text-white/75">Visit our Delhi branch or call us. We reply fast on WhatsApp.</p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button href="/quote/">Get Free Inspection <ArrowRight size={18} /></Button><Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp</Button></div>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><Button href={call}>Call for Free Inspection <ArrowRight size={18} /></Button><Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp</Button></div>
       <div className="mt-8 grid gap-3 text-[15px] text-white/80"><a href={tel} className="flex items-center gap-3 hover:text-aqua"><Phone size={18} className="text-aqua" />{company.phones.join('  ·  ')}</a><p className="flex items-start gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-aqua" />{company.delhi}</p></div></div>
       <div className="lg:col-span-6"><div className="overflow-hidden rounded-[2rem] border border-white/15 shadow-2xl shadow-black/40"><iframe title="OMR Water Proofing on Google Maps" loading="lazy" className="block h-72 w-full border-0 sm:h-96" src="https://www.google.com/maps?q=Totti+Chowk+Sadar+Bazar+Delhi+110006&output=embed" /></div>
         <a href="https://www.google.com/maps/search/?api=1&query=OMR+Waterproofing+Sadar+Bazar+Delhi" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-aqua"><MapPin size={18} />Get directions <ArrowUpRight size={16} /></a></div></div></section>);

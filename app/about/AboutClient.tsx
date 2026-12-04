@@ -3,7 +3,7 @@ import { ShieldCheck, ClipboardCheck, MessageSquareText, Droplets, Award } from 
 import { company } from '@/data/company';
 import Visual from '@/components/Visual';
 import { Button, PageHero, Reveal } from '@/components/ui';
-import { wa } from '@/lib/links';
+import { wa, call } from '@/lib/links';
 
 export default function AboutPage() {
   const values = [[ClipboardCheck, 'We inspect before we quote.'], [MessageSquareText, 'We explain the cause in plain words.'], [Droplets, 'We test the work before handover.']] as const;
@@ -18,7 +18,7 @@ export default function AboutPage() {
           <ul className="mt-5 grid gap-4 sm:grid-cols-3">{values.map(([I, t]) => <li key={t} className="rounded-[1.5rem] border border-navy/10 bg-mist p-5"><I className="mb-3 text-ocean" /><span className="font-semibold text-navy">{t}</span></li>)}</ul></div></div></section>
       <section className="sec bg-mist"><div className="wrap grid gap-10 lg:grid-cols-12"><div className="lg:col-span-5"><p className="eyebrow">Credentials</p><h2 className="h2 text-navy">Company details</h2></div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">{company.credentials.map(c => <li key={c} className="flex gap-3 rounded-[1.25rem] border border-navy/10 bg-white p-5 text-navy"><ShieldCheck className="shrink-0 text-leaf" />{c}</li>)}</ul></div></section>
-      <section className="mesh grain relative overflow-hidden py-16 text-white sm:py-20"><div className="wrap relative text-center"><h2 className="h2 mx-auto max-w-3xl">Let us find the cause of your leak</h2><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Button href="/quote/">Book a free inspection</Button><Button href={wa()} variant="wa" external>WhatsApp Us</Button></div></div></section>
+      <section className="mesh grain relative overflow-hidden py-16 text-white sm:py-20"><div className="wrap relative text-center"><h2 className="h2 mx-auto max-w-3xl">Let us find the cause of your leak</h2><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Button href={call}>Call for Free Quote</Button><Button href={wa()} variant="wa" external>WhatsApp Us</Button></div></div></section>
     </>
   );
 }

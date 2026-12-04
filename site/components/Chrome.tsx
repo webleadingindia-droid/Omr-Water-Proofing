@@ -5,14 +5,12 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Menu, Phone, MessageCircle, FileText, X, MapPin, Mail, ChevronDown,
-  ArrowRight, ShieldCheck, CheckCircle2, Star, Droplets,
+  ArrowRight, ShieldCheck, CheckCircle2, Droplets,
 } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
+import { wa, tel } from '@/lib/links';
 
-export const wa = (t = 'Hello OMR Water Proofing, I need a free inspection.') =>
-  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(t)}`;
-const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
 
 const links: [string, string][] = [
   ['Projects', '/projects/'],
@@ -21,24 +19,15 @@ const links: [string, string][] = [
   ['Blog', '/blog/'],
   ['Contact', '/contact/'],
 ];
+const isOn = (path: string | null, h: string) => !!path && path.replace(/\/$/, '') === h.replace(/\/$/, '');
+const cityHref = (c: string) => `/areas/${c.toLowerCase().replace(/\s+/g, '-')}/`;
 
 // ============ LOGO ============
 export function Logo({ light }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" aria-label="OMR Water Proofing">
-      <svg width="46" height="34" viewBox="0 0 48 36" aria-hidden>
-        <ellipse cx="24" cy="19" rx="22" ry="15" fill="none" stroke="#7BC043" strokeWidth="3" />
-        <path d="M12 22 24 10l12 12v7H12z" fill="#0B5ED7" />
-        <circle cx="19" cy="5" r="2" fill="#22D3EE" />
-        <circle cx="28" cy="4" r="2" fill="#22D3EE" />
-      </svg>
-      <span className={`font-head leading-none ${light ? 'text-white' : 'text-navy'}`}>
-        <b className="text-lg tracking-tight">
-          OMR <span className="text-aqua">WATER</span>
-        </b>
-        <br />
-        <i className="text-sm not-italic tracking-[.2em] text-leaf">PROOFING</i>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={company.logo} alt="OMR Water Proofing" width={146} height={34} className="h-[34px] w-auto object-contain" />
     </span>
   );
 }
@@ -58,25 +47,27 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    // Body scroll lock jab menu open ho
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
   useEffect(() => { setOpen(false); }, [path]);
 
-  const active = (h: string) =>
-    path === h || path === h.slice(0, -1) || path.startsWith(h);
-
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-white/10 bg-navy/90 shadow-lg shadow-black/20 backdrop-blur-xl'
+        scrolled || open
+          ? 'border-b border-white/10 bg-navy/95 shadow-lg shadow-black/20 backdrop-blur-xl'
           : 'bg-transparent'
       }`}
     >
-      <div className="wrap flex h-[72px] items-center justify-between">
-        <Link href="/" aria-label="OMR Water Proofing home">
+      <div className="wrap flex h-[72px] items-center justify-between relative z-50">
+        <Link href="/" aria-label="OMR Water Proofing home" onClick={() => setOpen(false)}>
           <Logo light />
         </Link>
 
@@ -85,19 +76,9 @@ export function Navbar() {
           className="hidden items-center gap-1 text-[15px] font-medium text-white lg:flex"
           aria-label="Main"
         >
-          {/* Services Dropdown */}
           <div className="group relative">
-            <Link
-              href="/services/"
-              className="relative block px-4 py-6 hover:text-aqua transition-colors"
-            >
+            <Link href="/services/" className="relative block px-4 py-6 hover:text-aqua transition-colors">
               Services
-              {active('/services/') && (
-                <motion.span
-                  layoutId="nav-ind"
-                  className="absolute inset-x-4 bottom-3 h-0.5 rounded bg-aqua"
-                />
-              )}
             </Link>
             <div className="invisible absolute left-1/2 top-full w-[720px] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-navy/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
               <div className="grid grid-cols-2 gap-x-2">
@@ -115,24 +96,12 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Other Links */}
           {links.map(([l, h]) => (
-            <Link
-              key={h}
-              href={h}
-              className="relative px-4 py-6 hover:text-aqua transition-colors"
-            >
+            <Link key={h} href={h} aria-current={isOn(path, h) ? 'page' : undefined} className={`relative px-4 py-6 transition-colors hover:text-aqua ${isOn(path, h) ? 'text-aqua' : ''}`}>
               {l}
-              {active(h) && (
-                <motion.span
-                  layoutId="nav-ind"
-                  className="absolute inset-x-4 bottom-3 h-0.5 rounded bg-aqua"
-                />
-              )}
             </Link>
           ))}
 
-          {/* Primary CTA */}
           <Link
             href="/quote/"
             className="ml-3 rounded-xl bg-amber px-5 py-2.5 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 active:scale-95"
@@ -161,7 +130,10 @@ export function Navbar() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mesh fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto overscroll-contain px-5 pb-28 pt-4 text-white lg:hidden"
+            // 👇 YAHAN FIX KIYA HAI: 
+            // fixed ki jagah absolute, height fix ki (100dvh - 72px), 
+            // aur bottom-0 diya taaki content scroll ho sake
+            className="mesh absolute inset-x-0 top-[72px] z-40 h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain px-5 pb-32 pt-4 text-white lg:hidden"
           >
             <ul className="divide-y divide-white/10 text-xl font-head font-semibold">
               <li>
@@ -182,7 +154,7 @@ export function Navbar() {
                       className="overflow-hidden"
                     >
                       <li>
-                        <Link href="/services/" className="block py-2 text-base font-medium text-aqua">
+                        <Link href="/services/" className="block py-2 text-base font-medium text-aqua" onClick={() => setOpen(false)}>
                           All services →
                         </Link>
                       </li>
@@ -190,6 +162,7 @@ export function Navbar() {
                         <li key={s.slug}>
                           <Link
                             href={`/services/${s.slug}/`}
+                            onClick={() => setOpen(false)}
                             className="flex items-center gap-2 py-2.5 text-base font-normal text-white/80"
                           >
                             <Droplets size={14} className="text-aqua/70" />
@@ -203,7 +176,7 @@ export function Navbar() {
               </li>
               {links.map(([l, h]) => (
                 <li key={h}>
-                  <Link href={h} className="flex items-center justify-between py-4">
+                  <Link href={h} className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
                     {l}
                     <ArrowRight size={18} className="text-white/40" />
                   </Link>
@@ -211,19 +184,22 @@ export function Navbar() {
               ))}
             </ul>
 
-            <Link
-              href="/quote/"
-              className="mt-6 flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
-            >
-              <FileText size={18} /> Get Free Quote
-            </Link>
-            <a
-              href={tel(company.phones[0])}
-              className="mt-3 flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
-            >
-              <Phone size={18} />
-              {company.phones[0]}
-            </a>
+            <div className="mt-8 mb-10 space-y-3">
+              <Link
+                href="/quote/"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
+              >
+                <FileText size={18} /> Get Free Quote
+              </Link>
+              <a
+                href={tel(company.phones[0])}
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
+              >
+                <Phone size={18} />
+                {company.phones[0]}
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -266,7 +242,6 @@ export function StickyActionBar() {
 
 // ============ FOOTER ============
 export function Footer() {
-  const slug = (c: string) => c.toLowerCase().replace(/ /g, '-');
   const pages: [string, string][] = [
     ['Home', '/'],
     ['About us', '/about/'],
@@ -297,7 +272,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Logo light />
+            <Link href="/" aria-label="OMR Water Proofing home" className="inline-block"><Logo light /></Link>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">
               Inspection-first waterproofing for homes, offices, warehouses and
               industrial roofs across Delhi NCR and western Uttar Pradesh.
@@ -335,7 +310,7 @@ export function Footer() {
               ))}
               <li className="col-span-2 mt-2">
                 <Link href="/services/" className="font-semibold text-aqua hover:text-white transition-colors">
-                  All 18 services →
+                  All {services.length} services →
                 </Link>
               </li>
             </ul>
@@ -365,7 +340,7 @@ export function Footer() {
                 {company.cities.map((c) => (
                   <li key={c}>
                     <Link
-                      href={`/areas/${slug(c)}/`}
+                      href={cityHref(c)}
                       className="hover:text-aqua transition-colors"
                     >
                       {c}

@@ -12,6 +12,7 @@ import { services } from '@/data/services';
 import { wa, tel } from '@/lib/links';
 
 
+
 const links: [string, string][] = [
   ['Projects', '/projects/'],
   ['Areas', '/areas/'],
@@ -22,12 +23,28 @@ const links: [string, string][] = [
 const isOn = (path: string | null, h: string) => !!path && path.replace(/\/$/, '') === h.replace(/\/$/, '');
 const cityHref = (c: string) => `/areas/${c.toLowerCase().replace(/\s+/g, '-')}/`;
 
+// Pages jo band hain (link dikhega par click nahi hoga). Kholne ke liye naam hata do.
+const CLOSED_PAGES = ['blog', 'contact', 'quote'] as const;
+
+// Closed pages stay visible but cannot be clicked (list lives in lib/closed.ts)
+const isClosed = (h: string) => (CLOSED_PAGES as readonly string[]).includes(h.replace(/\//g, ''));
+function Closable({ href, children, className = '', onClick, ...rest }: { href: string; children: React.ReactNode; className?: string; onClick?: () => void; 'aria-current'?: 'page' }) {
+  if (isClosed(href)) {
+    return (
+      <span aria-disabled="true" title="Coming soon" className={`${className} cursor-not-allowed select-none opacity-40`}>
+        {children}
+      </span>
+    );
+  }
+  return <Link href={href} className={className} onClick={onClick} {...rest}>{children}</Link>;
+}
+
 // ============ LOGO ============
 export function Logo({ light }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" aria-label="OMR Water Proofing">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={company.logo} alt="OMR Water Proofing" width={146} height={50} className="h-[50px] w-auto object-contain" />
+      <img src={company.logo} alt="OMR Water Proofing" width={146} height={34} className="h-[34px] w-auto object-contain" />
     </span>
   );
 }
@@ -97,17 +114,17 @@ export function Navbar() {
           </div>
 
           {links.map(([l, h]) => (
-            <Link key={h} href={h} aria-current={isOn(path, h) ? 'page' : undefined} className={`relative px-4 py-6 transition-colors hover:text-aqua ${isOn(path, h) ? 'text-aqua' : ''}`}>
+            <Closable key={h} href={h} aria-current={isOn(path, h) ? 'page' : undefined} className={`relative px-4 py-6 transition-colors hover:text-aqua ${isOn(path, h) ? 'text-aqua' : ''}`}>
               {l}
-            </Link>
+            </Closable>
           ))}
 
-          <Link
+          <Closable
             href="/quote/"
             className="ml-3 rounded-xl bg-amber px-5 py-2.5 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 active:scale-95"
           >
             Free Inspection
-          </Link>
+          </Closable>
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -176,22 +193,22 @@ export function Navbar() {
               </li>
               {links.map(([l, h]) => (
                 <li key={h}>
-                  <Link href={h} className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
+                  <Closable href={h} className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
                     {l}
                     <ArrowRight size={18} className="text-white/40" />
-                  </Link>
+                  </Closable>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8 mb-10 space-y-3">
-              <Link
+              <Closable
                 href="/quote/"
                 onClick={() => setOpen(false)}
                 className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
               >
                 <FileText size={18} /> Get Free Quote
-              </Link>
+              </Closable>
               <a
                 href={tel(company.phones[0])}
                 className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
@@ -222,10 +239,10 @@ export function StickyActionBar() {
           <MessageCircle size={18} />
           WhatsApp
         </a>
-        <Link href="/quote/" className={`${b} bg-amber text-navy hover:brightness-110`}>
+        <Closable href="/quote/" className={`${b} bg-amber text-navy hover:brightness-110`}>
           <FileText size={18} />
           Free Quote
-        </Link>
+        </Closable>
       </div>
       
       {/* Desktop Floating WhatsApp */}
@@ -261,12 +278,12 @@ export function Footer() {
           <p className="font-head text-2xl font-bold leading-tight text-white sm:text-4xl">
             {company.tagline.replace('. ', '. ')}
           </p>
-          <Link
+          <Closable
             href="/quote/"
             className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-amber px-7 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 hover:scale-[1.02]"
           >
             Get Free Inspection <ArrowRight size={18} />
-          </Link>
+          </Closable>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-12">
@@ -325,9 +342,9 @@ export function Footer() {
               <ul className="space-y-2 text-[15px]">
                 {pages.map(([l, h]) => (
                   <li key={h}>
-                    <Link href={h} className="hover:text-aqua transition-colors">
+                    <Closable href={h} className="hover:text-aqua transition-colors">
                       {l}
-                    </Link>
+                    </Closable>
                   </li>
                 ))}
               </ul>

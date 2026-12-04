@@ -1,0 +1,32 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--navy:#06172F;--navy-2:#0A2347;--ocean:#0B5ED7;--aqua:#22D3EE;--leaf:#7BC043;--amber:#FF9F1C;--mist:#F6FAFF;--ink:#0f2744;--line:rgba(6,23,47,.1)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%} body{background:var(--mist);color:var(--ink);font-family:var(--font-inter),system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-sora),system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:8px}
+/* Atmospheric dark backgrounds: restrained navy + blue light, a hint of aqua */
+.mesh{background:radial-gradient(55% 60% at 85% 0%,rgba(11, 93, 215, 0.377) 0,transparent 62%),radial-gradient(45% 50% at 12% 25%,rgba(34, 156, 238, 0.22) 0,transparent 62%),radial-gradient(50% 50% at 50% 110%,rgba(11,94,215,.35) 0,transparent 60%),#06172F}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
+.glass-light{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:1px solid rgba(11,94,215,.1)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grad-text{background:linear-gradient(95deg,#22D3EE 10%,#7BC043 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-text-blue{background:linear-gradient(95deg,#0B5ED7,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+@layer components{
+  .wrap{@apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12}
+  .sec{@apply py-16 sm:py-20 lg:py-28}
+  .eyebrow{@apply mb-4 inline-flex items-center gap-2 font-head text-xs font-semibold uppercase tracking-[.18em] text-ocean}
+  .eyebrow::before{content:"";@apply h-px w-8 bg-current opacity-70}
+  .eyebrow-dark{@apply text-aqua}
+  .display{@apply font-head font-extrabold leading-[1.04] tracking-tight;font-size:clamp(2.35rem,6.2vw,5rem)}
+  .h1{@apply font-head font-extrabold leading-[1.06] tracking-tight;font-size:clamp(2.1rem,5vw,4rem)}
+  .h2{@apply font-head font-bold leading-[1.1] tracking-tight;font-size:clamp(1.85rem,3.8vw,3.1rem)}
+  .lead{@apply text-base leading-relaxed sm:text-lg}
+  .card-arch{@apply rounded-[1.75rem] border border-navy/10 bg-white shadow-[0_1px_2px_rgba(6,23,47,.04),0_12px_32px_-16px_rgba(6,23,47,.18)] transition duration-300}
+  .card-arch-hover:hover{@apply -translate-y-1 shadow-[0_2px_4px_rgba(6,23,47,.05),0_28px_50px_-20px_rgba(11,94,215,.35)]}
+}
+@keyframes waveShift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wave-a{animation:waveShift 22s linear infinite}.wave-b{animation:waveShift 34s linear infinite reverse}
+@keyframes sheen{0%,100%{opacity:.5}50%{opacity:.9}}
+.sheen{animation:sheen 7s ease-in-out infinite}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { CLOSED_PAGES } from '@/lib/closed';
 import { ClipboardCheck, MessageCircle, Droplets } from 'lucide-react';
 import QuoteForm from '@/components/QuoteForm';
 import { PageHero } from '@/components/ui';
 export const metadata: Metadata = { title: 'Get a Free Waterproofing Quote | OMR Water Proofing', description: 'Tell us about your leak and get a free inspection and written quote in Delhi NCR.', alternates: { canonical: '/quote/' } };
 export default function Page() {
+  if ((CLOSED_PAGES as readonly string[]).includes('quote')) redirect('/'); // page closed (see lib/closed.ts)
   const pts = [[ClipboardCheck, 'Free inspection', 'We visit, trace the cause and explain it.'], [MessageCircle, 'Reply on WhatsApp', 'Your details open in WhatsApp for a fast reply.'], [Droplets, 'Written quote', 'Clear scope and price before work begins.']] as const;
   return (<><PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Free quote' }]} eyebrow="Free quote" title={<>Get a free <span className="grad-text">quote</span></>} sub="Share a few details. Your message opens in WhatsApp so we can reply directly." />
     <section className="sec bg-mist"><div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14"><div className="lg:col-span-7"><QuoteForm /></div>

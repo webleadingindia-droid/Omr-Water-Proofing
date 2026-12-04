@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { MessageCircle, Phone, Search, FileText, Hammer, BadgeCheck } from 'lucide-react';
 import { Accordion, Button, PageHero, Reveal, SectionHeading } from '@/components/ui';
 import ServiceCard from '@/components/ServiceCard';
-import { wa, tel } from '@/lib/links';
+import { wa, tel, call } from '@/lib/links';
 import { services, categories } from '@/data/services';
 import { faqs } from '@/data/faqs';
 import { company } from '@/data/company';
@@ -26,7 +26,7 @@ export default function ServicesClient() {
         title={<>Waterproofing <span className="grad-text">services</span></>}
         sub={`${services.length} services, one inspection-first approach. Choose by the part of your building that worries you.`}
       >
-        <Button href="/quote/">Get Free Quote</Button>
+        <Button href={call}>Call for Free Quote</Button>
         <Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button>
       </PageHero>
 
@@ -87,7 +87,7 @@ export default function ServicesClient() {
           <h2 className="h2 mx-auto max-w-3xl">Not sure what your building needs?</h2>
           <p className="lead mx-auto mt-4 max-w-xl text-white/75">Send a photo on WhatsApp or book a free inspection. We will find the cause first.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/quote/">Book a free inspection</Button>
+            <Button href={call}>Call for Free Quote</Button>
             <Button href={wa()} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button>
             <Button href={tel(company.phones[0])} variant="ghost"><Phone size={18} />{company.phones[0]}</Button>
           </div>

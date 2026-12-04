@@ -7,7 +7,7 @@ import { content } from '@/data/serviceContent';
 import { details } from '@/data/serviceDetails';
 import { images } from '@/data/images';
 import { company } from '@/data/company';
-import { wa, tel as telHref } from '@/lib/links';
+import { wa, tel as telHref, call } from '@/lib/links';
 import Visual from '@/components/Visual';
 import ServiceCard from '@/components/ServiceCard';
 import LayerStack from '@/components/LayerStack';
@@ -76,7 +76,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         sub={s.short}
         imageKey={s.imageKey}
       >
-        <Button href={`/quote/?service=${s.slug}`}>Get Free Quote</Button>
+        <Button href={call}>Call for Free Quote</Button>
         <Button href={wa(`Hello OMR Water Proofing, I need help with ${s.title}.`)} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button>
         <Button href={phone} variant="ghost">Call {company.phones[0]}</Button>
       </PageHero>
@@ -227,7 +227,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <h2 className="font-head text-xl font-bold">Help with {s.title}?</h2>
                 <p className="mt-2 text-sm text-white/70">Free inspection across Delhi NCR.</p>
                 <div className="mt-5 grid gap-3">
-                  <Button href={`/quote/?service=${s.slug}`}>Get Free Quote</Button>
+                  <Button href={call}>Call for Free Quote</Button>
                   <Button href={wa(`Hello OMR Water Proofing, I need help with ${s.title}.`)} variant="wa" external><MessageCircle size={18} />WhatsApp Us</Button>
                   <Button href={phone} variant="ghost">Call {company.phones[0]}</Button>
                 </div>
@@ -246,7 +246,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="mesh grain relative overflow-hidden py-14 text-white">
         <div className="wrap relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <h2 className="h2 max-w-2xl">Get a free quote for {s.title}</h2>
-          <Button href={`/quote/?service=${s.slug}`}>Get Free Quote</Button>
+          <Button href={call}>Call for Free Quote</Button>
         </div>
       </section>
     </>

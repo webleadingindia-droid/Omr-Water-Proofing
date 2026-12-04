@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { CLOSED_PAGES } from '@/lib/closed';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { posts } from '@/data/blog';
@@ -14,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${p.title} | OMR Water Proofing`, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}/` }, openGraph: { title: p.title, description: p.excerpt, type: 'article' } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  if ((CLOSED_PAGES as readonly string[]).includes('blog')) redirect('/'); // page closed (see lib/closed.ts)
   const { slug } = await params;
   const p = posts.find(x => x.slug === slug); if (!p) notFound();
   const idx = posts.findIndex(x => x.slug === p.slug); const next = posts[(idx + 1) % posts.length]; const prev = posts[(idx - 1 + posts.length) % posts.length]; const more = posts.filter(x => x.slug !== p.slug);
