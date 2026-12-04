@@ -1,5 +1,7 @@
 export const company = {
-  name: 'OMR Water Proofing Pvt. Ltd.', tagline: 'Leak-Free. Built to Last.',
+  name: 'OMR Water Proofing Pvt. Ltd.',
+  // TODO: download this logo and save it as /public/logo.png, then change the value to '/logo.png' (external link may stop working)
+  logo: 'https://plain-apac-prod-public.komododecks.com/202611/30/AHyxFSYkETYtFELc2e4i/image.png', tagline: 'Leak-Free. Built to Last.',
   phones: ['+91 97170 45819', '+91 97588 81881'], whatsapp: '919717045819',
   email: 'omrwaterproofing6644@gmail.com',
   delhi: '12 Totti Chowk, Sadar Bazar, Delhi - 110006',

@@ -8,12 +8,14 @@ import { Button } from '@/components/ui';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 export const dynamicParams = false;
 export function generateStaticParams() { return posts.map(p => ({ slug: p.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = posts.find(x => x.slug === params.slug); if (!p) return {};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = posts.find(x => x.slug === slug); if (!p) return {};
   return { title: `${p.title} | OMR Water Proofing`, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}/` }, openGraph: { title: p.title, description: p.excerpt, type: 'article' } };
 }
-export default function Page({ params }: { params: { slug: string } }) {
-  const p = posts.find(x => x.slug === params.slug); if (!p) notFound();
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = posts.find(x => x.slug === slug); if (!p) notFound();
   const idx = posts.findIndex(x => x.slug === p.slug); const next = posts[(idx + 1) % posts.length]; const prev = posts[(idx - 1 + posts.length) % posts.length]; const more = posts.filter(x => x.slug !== p.slug);
   const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, author: { '@type': 'Organization', name: company.name } };
   return (<article><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

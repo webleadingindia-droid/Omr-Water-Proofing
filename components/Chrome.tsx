@@ -9,35 +9,26 @@ import {
 } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
+import { wa, tel } from '@/lib/links';
 
-export const wa = (t = 'Hello OMR Water Proofing, I need a free inspection.') =>
-  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(t)}`;
-const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
 
 const links: [string, string][] = [
-  ['Projects', '/'],
-  ['Areas', '/'],
-  ['About', '/'],
-  ['Blog', '/'],
-  ['Contact', '/'],
+  ['Projects', '/projects/'],
+  ['Areas', '/areas/'],
+  ['About', '/about/'],
+  ['Blog', '/blog/'],
+  ['Contact', '/contact/'],
 ];
+const isOn = (path: string | null, h: string) => !!path && path.replace(/\/$/, '') === h.replace(/\/$/, '');
+const cityHref = (c: string) => `/areas/${c.toLowerCase().replace(/\s+/g, '-')}/`;
 
 // ============ LOGO ============
 export function Logo({ light }: { light?: boolean }) {
   return (
-    <a
-      href="/"
-      className="flex items-center gap-2.5"
-      aria-label="OMR Water Proofing"
-    >
-      <img
-        src="https://plain-apac-prod-public.komododecks.com/202611/30/AHyxFSYkETYtFELc2e4i/image.png"
-        alt="OMR Water Proofing"
-        width={146}
-        height={34}
-        className="object-contain"
-      />
-    </a>
+    <span className="flex items-center gap-2.5" aria-label="OMR Water Proofing">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={company.logo} alt="OMR Water Proofing" width={146} height={34} className="h-[34px] w-auto object-contain" />
+    </span>
   );
 }
 
@@ -86,7 +77,7 @@ export function Navbar() {
           aria-label="Main"
         >
           <div className="group relative">
-            <Link href="/" className="relative block px-4 py-6 hover:text-aqua transition-colors">
+            <Link href="/services/" className="relative block px-4 py-6 hover:text-aqua transition-colors">
               Services
             </Link>
             <div className="invisible absolute left-1/2 top-full w-[720px] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-navy/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -94,7 +85,7 @@ export function Navbar() {
                 {services.map((s) => (
                   <Link
                     key={s.slug}
-                    href="/"
+                    href={`/services/${s.slug}/`}
                     className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/80 transition hover:bg-white/10 hover:text-white"
                   >
                     <Droplets size={14} className="text-aqua/70" />
@@ -106,13 +97,13 @@ export function Navbar() {
           </div>
 
           {links.map(([l, h]) => (
-            <Link key={h} href="/" className="relative px-4 py-6 hover:text-aqua transition-colors">
+            <Link key={h} href={h} aria-current={isOn(path, h) ? 'page' : undefined} className={`relative px-4 py-6 transition-colors hover:text-aqua ${isOn(path, h) ? 'text-aqua' : ''}`}>
               {l}
             </Link>
           ))}
 
           <Link
-            href="/"
+            href="/quote/"
             className="ml-3 rounded-xl bg-amber px-5 py-2.5 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 active:scale-95"
           >
             Free Inspection
@@ -163,14 +154,14 @@ export function Navbar() {
                       className="overflow-hidden"
                     >
                       <li>
-                        <Link href="/" className="block py-2 text-base font-medium text-aqua" onClick={() => setOpen(false)}>
+                        <Link href="/services/" className="block py-2 text-base font-medium text-aqua" onClick={() => setOpen(false)}>
                           All services →
                         </Link>
                       </li>
                       {services.map((s) => (
                         <li key={s.slug}>
                           <Link
-                            href="/"
+                            href={`/services/${s.slug}/`}
                             onClick={() => setOpen(false)}
                             className="flex items-center gap-2 py-2.5 text-base font-normal text-white/80"
                           >
@@ -185,7 +176,7 @@ export function Navbar() {
               </li>
               {links.map(([l, h]) => (
                 <li key={h}>
-                  <Link href="/" className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
+                  <Link href={h} className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
                     {l}
                     <ArrowRight size={18} className="text-white/40" />
                   </Link>
@@ -195,7 +186,7 @@ export function Navbar() {
 
             <div className="mt-8 mb-10 space-y-3">
               <Link
-                href="/"
+                href="/quote/"
                 onClick={() => setOpen(false)}
                 className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-amber px-6 text-base font-bold text-navy shadow-lg shadow-amber/20"
               >
@@ -231,7 +222,7 @@ export function StickyActionBar() {
           <MessageCircle size={18} />
           WhatsApp
         </a>
-        <Link href="/" className={`${b} bg-amber text-navy hover:brightness-110`}>
+        <Link href="/quote/" className={`${b} bg-amber text-navy hover:brightness-110`}>
           <FileText size={18} />
           Free Quote
         </Link>
@@ -253,13 +244,13 @@ export function StickyActionBar() {
 export function Footer() {
   const pages: [string, string][] = [
     ['Home', '/'],
-    ['About us', '/'],
-    ['Projects', '/'],
-    ['Areas we serve', '/'],
-    ['Blog', '/'],
-    ['Contact', '/'],
-    ['Free quote', '/'],
-    ['Privacy policy', '/'],
+    ['About us', '/about/'],
+    ['Projects', '/projects/'],
+    ['Areas we serve', '/areas/'],
+    ['Blog', '/blog/'],
+    ['Contact', '/contact/'],
+    ['Free quote', '/quote/'],
+    ['Privacy policy', '/privacy/'],
   ];
 
   return (
@@ -271,7 +262,7 @@ export function Footer() {
             {company.tagline.replace('. ', '. ')}
           </p>
           <Link
-            href="/"
+            href="/quote/"
             className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-amber px-7 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 hover:scale-[1.02]"
           >
             Get Free Inspection <ArrowRight size={18} />
@@ -281,7 +272,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Logo light />
+            <Link href="/" aria-label="OMR Water Proofing home" className="inline-block"><Logo light /></Link>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">
               Inspection-first waterproofing for homes, offices, warehouses and
               industrial roofs across Delhi NCR and western Uttar Pradesh.
@@ -309,7 +300,7 @@ export function Footer() {
               {services.slice(0, 9).map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href="/"
+                    href={`/services/${s.slug}/`}
                     className="inline-flex items-center gap-1.5 hover:text-aqua transition-colors"
                   >
                     <span className="h-1 w-1 rounded-full bg-leaf/60" />
@@ -318,8 +309,8 @@ export function Footer() {
                 </li>
               ))}
               <li className="col-span-2 mt-2">
-                <Link href="/" className="font-semibold text-aqua hover:text-white transition-colors">
-                  All 18 services →
+                <Link href="/services/" className="font-semibold text-aqua hover:text-white transition-colors">
+                  All {services.length} services →
                 </Link>
               </li>
             </ul>
@@ -334,7 +325,7 @@ export function Footer() {
               <ul className="space-y-2 text-[15px]">
                 {pages.map(([l, h]) => (
                   <li key={h}>
-                    <Link href="/" className="hover:text-aqua transition-colors">
+                    <Link href={h} className="hover:text-aqua transition-colors">
                       {l}
                     </Link>
                   </li>
@@ -349,7 +340,7 @@ export function Footer() {
                 {company.cities.map((c) => (
                   <li key={c}>
                     <Link
-                      href="/"
+                      href={cityHref(c)}
                       className="hover:text-aqua transition-colors"
                     >
                       {c}

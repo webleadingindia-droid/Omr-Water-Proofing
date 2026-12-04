@@ -51,3 +51,24 @@ setImg('about-hero', '/images/about-hero.jpg', '570/321');
 setImg('cta-band', '/images/cta-band.jpg', '1080/548');
 setImg('garden', '/images/garden.jpg', '678/452');
 setImg('newbuild', '/images/newbuild.jpg', '739/415');
+
+/** One distinct photo per service page (reuses the client photos above, with accurate alt text). */
+function svc(k: string, from: string, alt: string) { images[k] = { ...images[from], alt }; }
+svc('svc-terrace', 'terrace', 'Terrace slab prepared for waterproofing');
+svc('svc-roof-repair', 'before-1', 'Roof with ponding and damaged surface before leak repair');
+svc('svc-basement', 'basement', 'Basement wall and floor with drainage layer');
+svc('svc-bathroom', 'bathroom', 'Flexible waterproofing applied at a bathroom wall and floor junction');
+svc('svc-kitchen', 'gallery-7', 'Sealant being applied at a joint in a wet area');
+svc('svc-tank', 'tank', 'Water tank interior ready for coating');
+svc('svc-wall', 'wall', 'Damp wall with peeling plaster and salt marks');
+svc('svc-pool', 'pool', 'Swimming pool shell being waterproofed');
+svc('svc-industrial', 'industrial', 'Large industrial roof');
+svc('svc-newbuild', 'newbuild', 'Residential development under construction');
+svc('svc-injection', 'injection', 'Grout injection on a leaking wall joint');
+svc('svc-membrane', 'membrane', 'Bituminous membrane being torch-fused on a roof');
+svc('svc-pu', 'after-1', 'Terrace finished with a coloured protective coating');
+svc('svc-epoxy', 'epoxy', 'Seamless epoxy floor finish');
+svc('svc-joint', 'gallery-10', 'Sealant applied along a slab joint');
+svc('svc-coolroof', 'gallery-2', 'Roller applying a light reflective coating on a roof');
+svc('svc-liftpit', 'gallery-9', 'Worker applying a waterproof coating on a below-grade wall');
+svc('svc-garden', 'garden', 'Landscaped garden and podium deck');

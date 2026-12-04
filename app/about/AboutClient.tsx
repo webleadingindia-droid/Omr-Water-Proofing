@@ -3,7 +3,7 @@ import { ShieldCheck, ClipboardCheck, MessageSquareText, Droplets, Award } from 
 import { company } from '@/data/company';
 import Visual from '@/components/Visual';
 import { Button, PageHero, Reveal } from '@/components/ui';
-import { wa } from '@/components/Chrome';
+import { wa } from '@/lib/links';
 
 export default function AboutPage() {
   const values = [[ClipboardCheck, 'We inspect before we quote.'], [MessageSquareText, 'We explain the cause in plain words.'], [Droplets, 'We test the work before handover.']] as const;

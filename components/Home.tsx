@@ -7,7 +7,7 @@ import Visual from './Visual';
 import Lightbox from './Lightbox';
 import ServiceBento from './ServiceBento';
 import { Accordion, Button, Reveal, SectionHeading, Waves } from './ui';
-import { wa } from './Chrome';
+import { wa } from '@/lib/links';
 import { company } from '@/data/company';
 import { faqs } from '@/data/faqs';
 import { testimonials } from '@/data/testimonials';

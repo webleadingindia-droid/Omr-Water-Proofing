@@ -2,7 +2,7 @@
 import { Mail, MapPin, Phone, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { company } from '@/data/company';
 import { Button, PageHero } from '@/components/ui';
-import { wa } from '@/components/Chrome';
+import { wa } from '@/lib/links';
 
 export default function ContactClient() {
   const row = 'flex gap-4 rounded-[1.25rem] border border-navy/10 bg-white p-5 transition hover:border-ocean';

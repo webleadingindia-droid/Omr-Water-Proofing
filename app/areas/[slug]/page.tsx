@@ -7,15 +7,17 @@ import Visual from '@/components/Visual';
 import ServiceCard from '@/components/ServiceCard';
 import { Button, PageHero, Reveal } from '@/components/ui';
 import { MapPin, AlertTriangle } from 'lucide-react';
-import { wa } from '@/components/Chrome';
+import { wa } from '@/lib/links';
 export const dynamicParams = false;
 export function generateStaticParams() { return areas.map(a => ({ slug: a.slug })); }
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const a = areas.find(x => x.slug === params.slug); if (!a) return {};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const a = areas.find(x => x.slug === slug); if (!a) return {};
   return { title: `Waterproofing Contractor in ${a.name} | OMR Water Proofing`, description: `Roof, terrace, bathroom, basement and industrial waterproofing in ${a.name}. Free inspection by OMR Water Proofing.`, alternates: { canonical: `/areas/${a.slug}/` } };
 }
-export default function Page({ params }: { params: { slug: string } }) {
-  const a = areas.find(x => x.slug === params.slug); if (!a) notFound();
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const a = areas.find(x => x.slug === slug); if (!a) notFound();
   const ld = [{ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: company.name, areaServed: a.name, telephone: company.phones[0] },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Areas', item: '/areas/' }, { '@type': 'ListItem', position: 2, name: a.name }] }];
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
