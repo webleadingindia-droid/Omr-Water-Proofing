@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { company } from '@/data/company';
 import { services } from '@/data/services';
-import { wa, tel } from '@/lib/links';
+import { tel } from '@/lib/links';
 
 
 
