@@ -10,12 +10,10 @@ import {
 import { company } from '@/data/company';
 import { services } from '@/data/services';
 
-// wa / tel yahin define + export hain, taaki 'Home copy.tsx' jaisi purani files bhi `import { wa } from './Chrome'` se chal sakein
+// wa / tel yahin define + export hain, taaki purani files bhi `import { wa } from './Chrome'` se chal sakein
 export const wa = (t = 'Hello OMR Water Proofing, I need a free inspection.') =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(t)}`;
 export const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;
-
-
 
 const links: [string, string][] = [
   ['Projects', '/projects/'],
@@ -24,23 +22,41 @@ const links: [string, string][] = [
   ['Blog', '/blog/'],
   ['Contact', '/contact/'],
 ];
-const isOn = (path: string | null, h: string) => !!path && path.replace(/\/$/, '') === h.replace(/\/$/, '');
+const isOn = (path: string | null, h: string) =>
+  !!path && path.replace(/\/$/, '') === h.replace(/\/$/, '');
 const cityHref = (c: string) => `/areas/${c.toLowerCase().replace(/\s+/g, '-')}/`;
 
-// Pages jo band hain (link dikhega par click nahi hoga). Kholne ke liye naam hata do.
-const CLOSED_PAGES = ['blog', 'contact', 'quote'] as const;
+// Pages jo band karne hain unka naam yahan daalo, jaise ['quote'].
+// Abhi koi page band nahi hai, isliye quote, blog, contact sab khule hain.
+const CLOSED_PAGES: readonly string[] = [];
 
-// Closed pages stay visible but cannot be clicked (list lives in lib/closed.ts)
-const isClosed = (h: string) => (CLOSED_PAGES as readonly string[]).includes(h.replace(/\//g, ''));
-function Closable({ href, children, className = '', onClick, ...rest }: { href: string; children: React.ReactNode; className?: string; onClick?: () => void; 'aria-current'?: 'page' }) {
+const isClosed = (h: string) => CLOSED_PAGES.includes(h.replace(/\//g, ''));
+
+type ClosableProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+  'aria-current'?: 'page';
+};
+
+function Closable({ href, children, className = '', onClick, ...rest }: ClosableProps) {
   if (isClosed(href)) {
     return (
-      <span aria-disabled="true" title="Coming soon" className={`${className} cursor-not-allowed select-none opacity-40`}>
+      <span
+        aria-disabled="true"
+        title="Coming soon"
+        className={`${className} cursor-not-allowed select-none opacity-40`}
+      >
         {children}
       </span>
     );
   }
-  return <Link href={href} className={className} onClick={onClick} {...rest}>{children}</Link>;
+  return (
+    <Link href={href} className={className} onClick={onClick} {...rest}>
+      {children}
+    </Link>
+  );
 }
 
 // ============ LOGO ============
@@ -48,7 +64,13 @@ export function Logo({ light }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" aria-label="OMR Water Proofing">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={company.logo} alt="OMR Water Proofing" width={146} height={34} className="h-[34px] w-auto object-contain" />
+      <img
+        src={company.logo}
+        alt="OMR Water Proofing"
+        width={146}
+        height={34}
+        className="h-[34px] w-auto object-contain"
+      />
     </span>
   );
 }
@@ -69,15 +91,15 @@ export function Navbar() {
 
   useEffect(() => {
     // Body scroll lock jab menu open ho
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
       document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+    };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
 
   return (
     <header
@@ -87,7 +109,7 @@ export function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <div className="wrap flex h-[72px] items-center justify-between relative z-50">
+      <div className="wrap relative z-50 flex h-[72px] items-center justify-between">
         <Link href="/" aria-label="OMR Water Proofing home" onClick={() => setOpen(false)}>
           <Logo light />
         </Link>
@@ -98,7 +120,7 @@ export function Navbar() {
           aria-label="Main"
         >
           <div className="group relative">
-            <Link href="/services/" className="relative block px-4 py-6 hover:text-aqua transition-colors">
+            <Link href="/services/" className="relative block px-4 py-6 transition-colors hover:text-aqua">
               Services
             </Link>
             <div className="invisible absolute left-1/2 top-full w-[720px] -translate-x-1/2 translate-y-2 rounded-2xl border border-white/10 bg-navy/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -118,7 +140,14 @@ export function Navbar() {
           </div>
 
           {links.map(([l, h]) => (
-            <Closable key={h} href={h} aria-current={isOn(path, h) ? 'page' : undefined} className={`relative px-4 py-6 transition-colors hover:text-aqua ${isOn(path, h) ? 'text-aqua' : ''}`}>
+            <Closable
+              key={h}
+              href={h}
+              aria-current={isOn(path, h) ? 'page' : undefined}
+              className={`relative px-4 py-6 transition-colors hover:text-aqua ${
+                isOn(path, h) ? 'text-aqua' : ''
+              }`}
+            >
               {l}
             </Closable>
           ))}
@@ -133,7 +162,7 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="grid h-11 w-11 place-items-center rounded-xl border border-white/20 text-white lg:hidden hover:bg-white/10 transition-colors"
+          className="grid h-11 w-11 place-items-center rounded-xl border border-white/20 text-white transition-colors hover:bg-white/10 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -151,12 +180,9 @@ export function Navbar() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            // 👇 YAHAN FIX KIYA HAI: 
-            // fixed ki jagah absolute, height fix ki (100dvh - 72px), 
-            // aur bottom-0 diya taaki content scroll ho sake
             className="mesh absolute inset-x-0 top-[72px] z-40 h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain px-5 pb-32 pt-4 text-white lg:hidden"
           >
-            <ul className="divide-y divide-white/10 text-xl font-head font-semibold">
+            <ul className="divide-y divide-white/10 font-head text-xl font-semibold">
               <li>
                 <button
                   onClick={() => setSv(!sv)}
@@ -175,7 +201,11 @@ export function Navbar() {
                       className="overflow-hidden"
                     >
                       <li>
-                        <Link href="/services/" className="block py-2 text-base font-medium text-aqua" onClick={() => setOpen(false)}>
+                        <Link
+                          href="/services/"
+                          className="block py-2 text-base font-medium text-aqua"
+                          onClick={() => setOpen(false)}
+                        >
                           All services →
                         </Link>
                       </li>
@@ -197,7 +227,11 @@ export function Navbar() {
               </li>
               {links.map(([l, h]) => (
                 <li key={h}>
-                  <Closable href={h} className="flex items-center justify-between py-4" onClick={() => setOpen(false)}>
+                  <Closable
+                    href={h}
+                    className="flex items-center justify-between py-4"
+                    onClick={() => setOpen(false)}
+                  >
                     {l}
                     <ArrowRight size={18} className="text-white/40" />
                   </Closable>
@@ -205,7 +239,7 @@ export function Navbar() {
               ))}
             </ul>
 
-            <div className="mt-8 mb-10 space-y-3">
+            <div className="mb-10 mt-8 space-y-3">
               <Closable
                 href="/quote/"
                 onClick={() => setOpen(false)}
@@ -215,7 +249,7 @@ export function Navbar() {
               </Closable>
               <a
                 href={tel(company.phones[0])}
-                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold hover:bg-white/5 transition"
+                className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/20 text-base font-semibold transition hover:bg-white/5"
               >
                 <Phone size={18} />
                 {company.phones[0]}
@@ -248,7 +282,7 @@ export function StickyActionBar() {
           Free Quote
         </Closable>
       </div>
-      
+
       {/* Desktop Floating WhatsApp */}
       <a
         href={wa()}
@@ -280,11 +314,11 @@ export function Footer() {
         {/* Footer CTA Strip */}
         <div className="mb-14 flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-center">
           <p className="font-head text-2xl font-bold leading-tight text-white sm:text-4xl">
-            {company.tagline.replace('. ', '. ')}
+            {company.tagline}
           </p>
           <Closable
             href="/quote/"
-            className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-amber px-7 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:brightness-105 hover:scale-[1.02]"
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-amber px-7 font-semibold text-navy shadow-lg shadow-amber/20 transition hover:scale-[1.02] hover:brightness-105"
           >
             Get Free Inspection <ArrowRight size={18} />
           </Closable>
@@ -293,7 +327,9 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="OMR Water Proofing home" className="inline-block"><Logo light /></Link>
+            <Link href="/" aria-label="OMR Water Proofing home" className="inline-block">
+              <Logo light />
+            </Link>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">
               Inspection-first waterproofing for homes, offices, warehouses and
               industrial roofs across Delhi NCR and western Uttar Pradesh.
@@ -322,7 +358,7 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}/`}
-                    className="inline-flex items-center gap-1.5 hover:text-aqua transition-colors"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-aqua"
                   >
                     <span className="h-1 w-1 rounded-full bg-leaf/60" />
                     {s.title}
@@ -330,7 +366,10 @@ export function Footer() {
                 </li>
               ))}
               <li className="col-span-2 mt-2">
-                <Link href="/services/" className="font-semibold text-aqua hover:text-white transition-colors">
+                <Link
+                  href="/services/"
+                  className="font-semibold text-aqua transition-colors hover:text-white"
+                >
                   All {services.length} services →
                 </Link>
               </li>
@@ -346,7 +385,7 @@ export function Footer() {
               <ul className="space-y-2 text-[15px]">
                 {pages.map(([l, h]) => (
                   <li key={h}>
-                    <Closable href={h} className="hover:text-aqua transition-colors">
+                    <Closable href={h} className="transition-colors hover:text-aqua">
                       {l}
                     </Closable>
                   </li>
@@ -360,10 +399,7 @@ export function Footer() {
               <ul className="space-y-2 text-[15px]">
                 {company.cities.map((c) => (
                   <li key={c}>
-                    <Link
-                      href={cityHref(c)}
-                      className="hover:text-aqua transition-colors"
-                    >
+                    <Link href={cityHref(c)} className="transition-colors hover:text-aqua">
                       {c}
                     </Link>
                   </li>
@@ -378,24 +414,24 @@ export function Footer() {
           <p className="flex gap-3">
             <MapPin size={18} className="mt-0.5 shrink-0 text-aqua" />
             <span>
-              <b className="block text-white mb-1">Delhi branch</b>
+              <b className="mb-1 block text-white">Delhi branch</b>
               {company.delhi}
             </span>
           </p>
           <p className="flex gap-3">
             <MapPin size={18} className="mt-0.5 shrink-0 text-aqua" />
             <span>
-              <b className="block text-white mb-1">Head office</b>
+              <b className="mb-1 block text-white">Head office</b>
               {company.head}
             </span>
           </p>
           <div className="space-y-2">
-            <b className="block text-white mb-1">Call</b>
+            <b className="mb-1 block text-white">Call</b>
             {company.phones.map((p) => (
               <a
                 key={p}
                 href={tel(p)}
-                className="flex items-center gap-2 py-1 hover:text-aqua transition-colors"
+                className="flex items-center gap-2 py-1 transition-colors hover:text-aqua"
               >
                 <Phone size={16} className="text-aqua" />
                 {p}
@@ -403,10 +439,10 @@ export function Footer() {
             ))}
           </div>
           <div>
-            <b className="block text-white mb-1">Email</b>
+            <b className="mb-1 block text-white">Email</b>
             <a
               href={`mailto:${company.email}`}
-              className="flex items-start gap-2 break-all py-1 hover:text-aqua transition-colors"
+              className="flex items-start gap-2 break-all py-1 transition-colors hover:text-aqua"
             >
               <Mail size={16} className="mt-1 shrink-0 text-aqua" />
               {company.email}
@@ -416,7 +452,8 @@ export function Footer() {
 
         {/* Copyright */}
         <p className="mt-12 text-center text-xs leading-relaxed text-white/40">
-          © 2026 {company.name}. Materials such as Dr. Fixit, Sika and Fosroc are used under their own brands; we are not authorized dealers.
+          © 2026 {company.name}. Materials such as Dr. Fixit, Sika and Fosroc are used under their own
+          brands; we are not authorized dealers.
         </p>
       </div>
     </footer>
