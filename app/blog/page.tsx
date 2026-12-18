@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { CLOSED_PAGES } from '@/lib/closed';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { posts } from '@/data/blog';
@@ -8,7 +7,6 @@ import Visual from '@/components/Visual';
 import { PageHero } from '@/components/ui';
 export const metadata: Metadata = { title: 'Waterproofing Tips & Guides | OMR Water Proofing', description: 'Practical guides on roof leaks, bathroom seepage and monsoon preparation.', alternates: { canonical: '/blog/' } };
 export default function Page() {
-  if ((CLOSED_PAGES as readonly string[]).includes('blog')) redirect('/'); // page closed (see lib/closed.ts)
   const [first, ...rest] = posts;
   return (<><PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} eyebrow="Journal" title={<>Waterproofing <span className="grad-text">guides</span></>} sub="Practical advice from site inspections." />
     <section className="sec bg-mist"><div className="wrap">
